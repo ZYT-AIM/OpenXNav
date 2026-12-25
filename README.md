@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.39195"><img src="assets/readme/arxiv.svg" alt="arXiv 2612.39195"></a>
-  <a><img src="assets/readme/video.svg" alt="Video"></a>
+  <picture><source srcset="assets/readme/video.svg"><img alt="Video"></picture>
   <a href="https://zyt-aim.github.io/OpenXNav/"><img src="assets/readme/project.svg" alt="Project page"></a>
 </p>
 
