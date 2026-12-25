@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://media.openxnav.dpdns.org">
+<link rel="preconnect" href="https://pub-c3299d11020040cf94927e1090c6eee5.r2.dev">
+<title>OpenXNav: A Generalist Physical Agent for Any Open-World Navigation</title>
+<link rel="stylesheet" href="css/style.css?v=openxnav1">
+<script defer src="vendor/embla/embla-carousel.umd.js"></script>
+<script defer src="js/app.js?v=openxnav1"></script>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="css/explorer.css?v=trip17">
+<script defer src="vendor/maplibre/maplibre-gl.js"></script>
+<script defer src="js/explorer.js?v=trip20"></script>
+</head>
+<body id="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></symbol>
+</defs></svg>
+<header>
+<a href="#home" class="brand"><img src="media/logos/zyt.svg" alt="ZYT">OpenXNav</a>
+<nav><a href="#abstract">Abstract</a><a href="#architecture">Architecture</a><a href="#overview">Long-Horizon Demo</a><a href="#demos">Across Any Environment</a><a href="#instructions">Across Any Task</a><a href="#cite">Citation</a></nav>
+<div class="actions"><div class="video-language" role="group" aria-label="Video language" title="Video language">
+<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><use href="#play" x="6" y="6" width="12" height="12"/></svg>
+<button data-lang="en" aria-label="English videos" aria-pressed="true">EN</button>
+<button data-lang="zh" lang="zh-Hans" aria-label="中文视频" aria-pressed="false">中文</button>
+</div></div>
+</header>
+<main>
+<section class="hero" aria-label="OpenXNav field footage">
+<div class="viewport"><div class="track">
+<div class="slide">
+<video disablepictureinpicture id="film" muted playsinline poster="media/hero/20.jpg?v=steady21" aria-hidden="true"></video>
+</div></div></div>
+<div class="cover">
+<h1><span class="project-name"><span>OpenXNav</span><span aria-hidden="true">OpenXNav</span></span><span class="colon">:</span> <span class="subtitle">A Generalist Physical Agent for Any Open-World Navigation</span></h1>
+<div class="actions" aria-label="Project resources">
+<a class="paper" href="https://arxiv.org/pdf/2612.39195v1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg>Paper</a>
+<a class="code" href="https://github.com/wuyi2121/OpenXNav" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Code</a>
+<button class="watch"><svg aria-hidden="true"><use href="#play"/></svg>Video</button>
+</div>
+</div>
+<div class="controls">
+<button class="scene-watch"><svg aria-hidden="true"><use href="#play"/></svg>Watch it</button>
+<div class="scene-picker" role="group" aria-label="Cover videos">
+<button id="prev" aria-label="Previous scene"><svg aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+<div id="scene-dots"></div>
+<button id="next" aria-label="Next scene"><svg aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+<a href="#abstract">Abstract <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+</section>
+<section class="wrap" id="abstract" aria-labelledby="abstract-title">
+<div class="abstract-intro">
+  <h2 id="abstract-title">Abstract</h2>
+  <p>How much navigational intelligence must we build into a robot, <span>and how much do foundation models already possess?</span></p>
+  <div class="abstract-scenes" role="group" aria-label="Watch field trials">
+    <button data-demo="8" aria-label="A vast campus. How does it find its way?"><img loading="lazy" src="media/hero/8.jpg?v=rear2" alt=""><svg aria-hidden="true"><use href="#play"/></svg></button>
+    <button data-demo="9" aria-label="Five floors. Five targets. How fast can it find them all?"><img loading="lazy" src="media/hero/9.jpg?v=rear2" alt=""><svg aria-hidden="true"><use href="#play"/></svg></button>
+    <button data-demo="19" aria-label="Watch the search for a pool hall"><img loading="lazy" src="media/hero/19.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg></button>
+  </div>
+</div>
+<div class="abstract-body">
+    <p>We introduce <strong>OpenXNav</strong>, a generalist physical agent for open-world navigation across any environments and any tasks. Without predefined task categories or explicit subtask decomposition, the model decides what information to seek and where to move. It uses a history of panoramic views and robot poses as context, queries digital maps and guides motion through pixel goals.</p>
+    <p>Across 16 field trials totalling 5.270&nbsp;km, the robot navigated at night using daytime photographs, independently found and read a site map to locate multiple buildings, negotiated stairs, escalators, lifts and footbridges, navigated metro stations, boarded a bus and completed a 1.723-km indoor–outdoor meal delivery.</p>
+    <p>Foundation models already exhibit strong semantic generalization. Overengineering agent harnesses or skills constrains the model’s inherent intelligence. <strong>Appropriate context, digital tools and physical interfaces unlock this intelligence for various open-world navigation.</strong></p>
+</div>
+</section>
+
+<section class="wrap" id="architecture" aria-labelledby="architecture-title">
+<h2 id="architecture-title">How OpenXNav Works</h2>
+<p>The model chooses where to go. The robot works out how to get there.</p>
+<div class="architecture-layout">
+  <figure>
+    <a href="media/figures/fig1.jpg" target="_blank" rel="noopener" aria-label="Open Figure 1 at full resolution in a new tab">
+      <img src="media/figures/fig1.jpg" width="6048" height="5136" loading="lazy" decoding="async" alt="OpenXNav architecture. A foundation model selects tools and pixel goals from panoramic views. The motion controller tracks a 3D goal while the model plans its next move.">
+    </a>
+  </figure>
+  <div class="architecture-notes">
+    <article>
+      <h3><span>01</span>Multimodal Context</h3>
+      <p><strong>Remember what was seen, and where.</strong></p>
+      <p>Pairing panoramic observations with robot poses turns visual history into spatial memory, allowing the foundation model to use information whose relevance emerges only later.</p>
+    </article>
+    <article>
+      <h3><span>02</span>Digital &amp; Physical Tools</h3>
+      <p><strong>Look up a digital map and move in the physical world.</strong></p>
+      <p>The foundation model decides what information to seek and where to move. It queries digital maps and directs physical motion by pointing to visible ground.</p>
+    </article>
+    <article>
+      <h3><span>03</span>Asynchronous Runtime</h3>
+      <p><strong>Move while reasoning. Reason while compressing.</strong></p>
+      <p>The robot continues moving while the model reasons, and the model continues reasoning while earlier interactions are compressed in the background.</p>
+    </article>
+  </div>
+</div>
+<table class="system-config">
+  <caption>System Configuration</caption>
+  <thead><tr><th scope="col">Component</th><th scope="col">Configuration</th><th scope="col">Component</th><th scope="col">Configuration</th></tr></thead>
+  <tbody>
+    <tr><th id="component-1">Foundation model</th><td headers="component-1">Frontier models</td><th id="component-0">Robot</th><td headers="component-0">Wheeled quadruped</td></tr>
+    <tr><th id="component-2">Reasoning effort</th><td headers="component-2">Low</td><th id="component-4">Panoramic camera</th><td headers="component-4">Insta360 X5</td></tr>
+    <tr><th id="component-3">Inference latency</th><td headers="component-3">2–5 s</td><th id="component-5">LiDAR</th><td headers="component-5">Livox Mid-360</td></tr>
+    <tr><th id="component-8">Local planning</th><td headers="component-8">SCAN-Planner</td><th id="component-6">Onboard computer</th><td headers="component-6">NVIDIA Jetson Orin NX</td></tr>
+    <tr><th id="component-9">Localization</th><td headers="component-9">Elevator-LIO</td><th id="component-7">Positioning</th><td headers="component-7">GPS (~5 m error)</td></tr>
+  </tbody>
+</table>
+</section>
+<section id="overview" class="wrap">
+<h2>One Agent. One Instruction. Across the City.</h2>
+<p>From city streets to campus halls. A 1.7 km round trip for one meal.</p>
+<section id="journey" aria-label="Delivery route explorer">
+  <div class="trip-body">
+    <div class="trip-film">
+      <video disablepictureinpicture id="route" controls controlslist="noplaybackrate" playsinline muted preload="metadata" poster="media/delivery/EN.jpg?v=20261222" aria-label="Round trip from Building 17 to Dining Hall No. 4 and back"></video>
+    </div>
+    <div class="trip-view">
+      <div id="satellite" aria-label="Interactive satellite map of the delivery in Minhang, Shanghai"></div>
+      <span class="trip-label">God’s-eye view</span>
+    </div>
+  </div>
+  <div class="trip-strip">
+    <button id="frame-prev" aria-label="Show previous keyframes">‹</button>
+    <div id="frames" role="group" aria-label="Jump to a moment in the delivery"></div>
+    <button id="frame-next" aria-label="Show next keyframes">›</button>
+  </div>
+</section>
+</section>
+<section class="wrap" id="demos">
+<h2>Across Any Environment</h2>
+<p>From underground to above ground, from indoors to outdoors.</p>
+<div class="world" role="region" aria-label="Environment transitions" aria-roledescription="carousel">
+<div id="environments" role="group" aria-label="Choose an environment"></div>
+<div id="stack"></div>
+<div id="dots"></div>
+<div id="world-title" aria-live="polite"></div>
+</div>
+</section>
+<section class="wrap" id="instructions">
+<h2>Across Any Task</h2>
+<p>One unified architecture. Endless possibilities.</p>
+<div id="gallery"></div>
+</section>
+<section class="wrap" id="cite" aria-labelledby="cite-title">
+<h2 id="cite-title">Citation</h2>
+<h3 class="citation-title">OpenXNav: A Generalist Physical Agent for Any Open-World Navigation</h3>
+<section id="authors" aria-label="Authors">
+<div class="names">
+<span>Han Zheng<sup>1</sup></span> <span>Zhe Chen<sup>1</sup></span> <span>Yijian Li<sup>1</sup></span> <span>Guli Zhang<sup>2*</sup></span> <span>Kaixuan Wang<sup>2</sup></span>
+<span>Xiaozhi Chen<sup>2</sup></span> <span>Shaojie Shen<sup>2</sup></span> <span>Ming Yang<sup>1</sup></span> <span>Tong Qin<sup>1†</sup></span>
+</div>
+<div class="org"><span><img src="media/logos/sjtu.png" alt=""><sup>1</sup> Shanghai Jiao Tong University</span><span><img src="media/logos/zyt.svg" alt=""><sup>2</sup> Zhuoyu Technology</span></div>
+<small><span><b>*</b> Project Leader</span><span><b>†</b> Corresponding Author</span></small>
+</section>
+<div class="citation">
+<div class="citation-bar"><strong>BibTeX</strong>
+<button id="copy-cite" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+<pre><code id="bibtex">@article{zheng2026openxnav,
+  title={{OpenXNav}: A Generalist Physical Agent for Any Open-World Navigation},
+  author={Zheng, Han and Chen, Zhe and Li, Yijian and Zhang, Guli and Wang, Kaixuan
+          and Chen, Xiaozhi and Shen, Shaojie and Yang, Ming and Qin, Tong},
+  journal={arXiv preprint arXiv:2612.39195},
+  year={2026}
+}</code></pre>
+</div>
+</section>
+</main>
+<footer><strong>OpenXNav</strong>
+<a href="#home">Back to top <svg><use href="#arrow"/></svg></a></footer>
+<dialog aria-labelledby="title"><div><strong id="title"></strong><button aria-label="Close video">×</button></div><span class="replay-screen"><video disablepictureinpicture muted controls controlslist="noplaybackrate" playsinline></video><img class="replay-cover" hidden alt=""></span>
+<section class="replay-status" role="status" hidden>
+  <span></span><button type="button" hidden>Retry</button>
+</section></dialog>
+</body>
+</html>
