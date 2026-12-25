@@ -17,8 +17,8 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.39195"><img src="assets/readme/arxiv.svg" alt="arXiv 2612.39195"></a>
-  <a href="https://wuyi2121.github.io/OpenXNav/#overview"><img src="assets/readme/video.svg" alt="Watch video"></a>
-  <a href="https://wuyi2121.github.io/OpenXNav/"><img src="assets/readme/project.svg" alt="Project page"></a>
+  <a><img src="assets/readme/video.svg" alt="Video"></a>
+  <a href="https://zyt-aim.github.io/OpenXNav/"><img src="assets/readme/project.svg" alt="Project page"></a>
 </p>
 
 <p align="center"><em>Code will be released soon.</em></p>
