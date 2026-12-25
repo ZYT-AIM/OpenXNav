@@ -204,7 +204,7 @@ dialog div{padding:10px 12px;gap:8px}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 .org span{display:flex;align-items:center}
 .org img{width:auto;height:2.55em;margin-right:.55em}
-.org img[src$="zyt.svg"]{height:1.12em;filter:brightness(.13)}
+.org img[src$="zyt.png"]{height:1.12em;filter:brightness(.13)}
 #authors .org sup{align-self:center;transform:translateY(-.42em);margin-right:.25em}
 @media(max-width:760px){.org{flex-direction:column;gap:16px}.org img{height:2.2em}}
 
@@ -236,7 +236,6 @@ header .video-language{padding:2px 3px 2px 11px;gap:2px}
 /* Paper figure and system configuration */
 .architecture-layout{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(32px,4vw,68px);align-items:center;text-align:left}
 #architecture figure{margin:0}
-#architecture figure a{display:block;cursor:zoom-in}
 #architecture img{height:auto}
 .architecture-notes article+article{margin-top:22px;border-top:1px solid #e7eaf0;padding-top:22px}
 .architecture-notes h3{display:flex;align-items:baseline;gap:12px;font-size:clamp(19px,1.5vw,24px);line-height:1.2;font-weight:550;letter-spacing:-.035em;margin:0;color:#121a2a}
