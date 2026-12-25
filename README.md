@@ -1,107 +1,74 @@
 <div align="center">
-
-# OpenXNav
-
-### A Generalist Embodied Navigation System in the Open World
-
-Han Zheng · Zhe Chen · Yijian Li · Ming Yang · Tong Qin*
-
-**Shanghai Jiao Tong University**
-
-![arXiv Coming Soon](https://img.shields.io/badge/arXiv-Coming_Soon-b31b1b?logo=arxiv&logoColor=white)
-[![Project Page](https://img.shields.io/badge/Project-UrbanAgent-1f6feb?logo=googlechrome&logoColor=white)](https://wuyi2121.github.io/UrbanAgent/)
-[![Bilibili Video](https://img.shields.io/badge/Video-Bilibili-fb7299?logo=bilibili&logoColor=white)]()
-![Code Coming Soon](https://img.shields.io/badge/Code-Coming_Soon-6e7681?logo=github&logoColor=white)
-
+  <h1>OpenXNav</h1>
+  <h2>A Generalist Physical Agent for Any Open-World Navigation</h2>
 </div>
 
-<div align="justify">
-
-## 🌍 What is OpenXNav?
-
-OpenXNav is a generalist embodied navigation system in the open world, with four core highlights:
-
-- **Open Semantics:** Enable natural human-robot interaction through open-vocabulary understanding and flexible multimodal instructions.
-- **Unified Navigation:** Unify object search, instruction following, target tracking, social navigation, POI navigation, urban navigation and other tasks across indoor and outdoor environments.
-- **Accessible Deployment:** Provide an open-source, modular framework for easy deployment across different robotic embodiments in open world.
-- **Continuous Evolution:** Continuously benefit from advances in foundation models, navigation policies, and robot control.
-
 <p align="center">
-  <img src="assets/system.png" alt="OpenXNav: a generalist embodied navigation system in the open world, featuring Open Semantics, Unified Navigation, Accessible Deployment, and Continuous Evolution." width="100%">
+  Han&nbsp;Zheng<sup>1</sup>, Zhe&nbsp;Chen<sup>1</sup>, Yijian&nbsp;Li<sup>1</sup>, Guli&nbsp;Zhang<sup>2*</sup>, Kaixuan&nbsp;Wang<sup>2</sup>,<br>
+  Xiaozhi&nbsp;Chen<sup>2</sup>, Shaojie&nbsp;Shen<sup>2</sup>, Ming&nbsp;Yang<sup>1</sup>, Tong&nbsp;Qin<sup>1†</sup>
 </p>
 
-## 🧭 OpenXNav · v0.1
-
-**UrbanAgent** represents our first step towards generalist embodied navigation.
-
-- **Research Focus:** Long-horizon autonomous navigation in real-world urban environments.
-- **Core Approach:** Integrating vision-language models, digital map tools, and real-time navigation within a unified framework.
-
-<table>
-  <tr>
-    <th width="50%" align="center">🧠 Agentic Navigation</th>
-    <th width="50%" align="center">👀 Vision-Language Navigation</th>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <p><a href="https://wuyi2121.github.io/UrbanAgent/#agent"><img src="assets/demos/urbanagent-agentic.gif" alt="UrbanAgent interpreting a coffee request and calling POI and map tools" width="100%"></a></p>
-      <blockquote align="left"><p><strong>💬 Prompt</strong><br>“Hi, I want to drink coffee”</p></blockquote>
-      <p>Understand instructions and execute tasks with tools.</p>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <p><a href="https://wuyi2121.github.io/UrbanAgent/#vln"><img src="assets/demos/urbanagent-vln.gif" alt="UrbanAgent following a sidewalk with multiple camera views" width="100%"></a></p>
-      <blockquote align="left"><p><strong>💬 Prompt</strong><br>“follow the sidewalk”</p></blockquote>
-      <p>Follow sidewalks with language and visual cues.</p>
-    </td>
-  </tr>
-  <tr>
-    <th width="50%" align="center">📍 Point-of-Interest Navigation</th>
-    <th width="50%" align="center">🗺️ Long-Horizon Urban Navigation</th>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <p><a href="https://wuyi2121.github.io/UrbanAgent/#poinav"><img src="assets/demos/urbanagent-poi.gif" alt="UrbanAgent approaching the entrance of a Luckin Coffee storefront" width="100%"></a></p>
-      <blockquote align="left"><p><strong>💬 Prompt</strong><br>“navigate to Luckin Coffee”</p></blockquote>
-      <p>Locate storefronts and navigate to their entrances.</p>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <p><a href="https://wuyi2121.github.io/UrbanAgent/#amap"><img src="assets/demos/urbanagent-long-horizon.gif" alt="UrbanAgent following a route with digital map guidance and local navigation" width="100%"></a></p>
-      <blockquote align="left"><p><strong>💬 Prompt</strong><br>“follow the route and prefer sidewalks”</p></blockquote>
-      <p>Follow kilometer-scale routes using digital maps.</p>
-    </td>
-  </tr>
-</table>
-
 <p align="center">
-  <a href="https://wuyi2121.github.io/UrbanAgent/"><strong>Explore UrbanAgent &amp; Watch Real-World Demos →</strong></a>
+  <img src="assets/readme/sjtu-unit.svg" height="40" alt="¹ Shanghai Jiao Tong University">
+  &nbsp;&nbsp;
+  <img src="assets/readme/zyt-unit.svg" height="40" alt="² Zhuoyu Technology"><br>
+  <img src="assets/readme/author-roles.svg" alt="* Project Leader · † Corresponding Author">
 </p>
 
-## 🚀 Roadmap
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.39195"><img src="assets/readme/arxiv.svg" alt="arXiv 2612.39195"></a>
+  <a href="https://wuyi2121.github.io/OpenXNav/#overview"><img src="assets/readme/video.svg" alt="Watch video"></a>
+  <a href="https://wuyi2121.github.io/OpenXNav/"><img src="assets/readme/project.svg" alt="Project page"></a>
+</p>
 
-- [x] Preview OpenXNav v0.1 — UrbanAgent.
-- [ ] Release OpenXNav v1.0 — Generalist Embodied Navigation.
-- [ ] Release source code and deployment.
+<p align="center"><em>Code will be released soon.</em></p>
+
+<p align="center"><img src="assets/readme/trials.gif" width="100%" alt="OpenXNav crossing a street, boarding an escalator and climbing a footbridge"></p>
+
+OpenXNav turns a foundation model into a generalist physical agent for **fully autonomous navigation**. In **16 real-world trials**, the robot travelled **5.270 km** across indoor and outdoor environments.
+
+## 🧭 System Overview
+
+1. **Multimodal Context** — By pairing each panorama with the robot’s position and heading, the model remembers what it saw and where.
+2. **Digital & Physical Tools** — The model queries maps and points to a spot on visible ground. The controller turns that pixel into a 3D goal.
+3. **Asynchronous Runtime** — The robot moves while the model plans its next step. Earlier interactions are compressed in the background.
+
+![OpenXNav architecture showing the foundation model, motion controller and asynchronous runtime](assets/readme/architecture.jpg)
+
+## 🌍 Generalization Across Environments & Tasks
+
+**One architecture. Ten environments. Training-free.** OpenXNav navigates at night using daytime photos, finds a car from a single image and discovers a map it was never asked to look for.
+
+![Field trials across ten environments with instructions given in words, photos and maps](assets/readme/field-trials.jpg)
+
+## 🤖 Long-Horizon Autonomous Navigation
+
+**The map ended at street level. Both destinations were upstairs.** A single instruction guided OpenXNav through a 1.723-km indoor–outdoor journey, collecting a meal on the second floor and delivering it to the third floor of the original building.
+
+![Round-trip route and eight stages of the delivery, from map search to the final lift ride](assets/readme/delivery.jpg)
+
+## 🧠 Memory, Action & Timing
+
+**Remember more. Move precisely. Wait less.** Observations and their corresponding robot poses form a spatial memory that guides exploration. Pixel goals ground decisions in physical space, and asynchronous execution keeps the robot moving as it reasons.
+
+![Experiments on visual memory, action representations and asynchronous execution](assets/readme/evaluation.png)
+
+## 🙏 Acknowledgements
+
+Our 3D local planner is based on [SCAN-Planner](https://github.com/wuyi2121/SCAN-Planner), a spatial collision-aware local planner for quadruped robots.
+
+Our localization module is based on [Elevator-LIO](https://github.com/xiaofan4122/Elevator-LIO), a robust multi-floor extension of [FAST-LIO2](https://github.com/hku-mars/FAST_LIO).
 
 ## 📖 Citation
 
-If you find this work useful in your research, please cite:
+If you find OpenXNav helpful for your research, please cite our [paper](https://arxiv.org/abs/2612.39195).
 
 ```bibtex
-@misc{zheng2026urbanagent,
-  author = {Zheng, Han and Chen, Zhe and Li, Yijian and Yang, Ming and Qin, Tong},
-  title  = {{UrbanAgent}: A Zero-Shot Agentic System for Long-Horizon Urban Navigation},
-  year   = {2026},
-  url    = {https://wuyi2121.github.io/UrbanAgent/},
-  note   = {Project page}
+@article{zheng2026openxnav,
+  title={{OpenXNav}: A Generalist Physical Agent for Any Open-World Navigation},
+  author={Zheng, Han and Chen, Zhe and Li, Yijian and Zhang, Guli and Wang, Kaixuan
+          and Chen, Xiaozhi and Shen, Shaojie and Yang, Ming and Qin, Tong},
+  journal={arXiv preprint arXiv:2612.39195},
+  year={2026}
 }
 ```
-
-## 📄 License
-
-This project is licensed under the [Apache License 2.0](LICENSE).
-
-</div>
-
----
-
-<p align="center"><sub>Star or watch this repository for future updates and releases.</sub></p>
