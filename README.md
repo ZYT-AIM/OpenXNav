@@ -23,7 +23,7 @@
 
 <p align="center"><em>Code will be released soon.</em></p>
 
-<p align="center"><picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/trials.gif?v=tasks2"><img width="100%" alt="OpenXNav crossing a street, boarding an escalator and climbing a footbridge"></picture></p>
+<p align="center"><a href="https://zyt-aim.github.io/OpenXNav/"><picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/trials.gif?v=tasks2"><img width="100%" alt="OpenXNav crossing a street, boarding an escalator and climbing a footbridge"></picture></a></p>
 
 OpenXNav turns a foundation model into a generalist physical agent for **fully autonomous navigation**. In **16 real-world trials**, the robot travelled **5.270 km** across indoor and outdoor environments.
 
