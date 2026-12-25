@@ -159,8 +159,12 @@
     pin.className='trip-pin';
     const side=['left','right','left','left','left','down','right','right','down','right'][i];
     if(side)pin.dataset.side=side;
-    pin.title=(i+1)+' · '+label+' · '+formatTime(time);
-    pin.setAttribute('aria-label',pin.title);
+    function updateLabel(){
+      pin.title=(i+1)+' · '+translate(label)+' · '+formatTime(time);
+      pin.setAttribute('aria-label',pin.title);
+    }
+    updateLabel();
+    document.addEventListener('openxnav-language',updateLabel);
     pin.innerHTML='<b>'+(i+1)+'</b>';
     pin.onclick=()=>seekMoment(time);
     find('.trip-view').append(pin);
@@ -214,6 +218,8 @@
   fit();
   sync();
 })().catch(error=>{
-  document.querySelector('.trip-label').textContent='Satellite map unavailable';
+  const label=document.querySelector('.trip-label');
+  label.dataset.error='Satellite map unavailable';
+  label.textContent=translate(label.dataset.error);
   console.error(error);
 });

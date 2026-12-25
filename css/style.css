@@ -304,3 +304,9 @@ header .video-language{padding:2px 3px 2px 11px;gap:2px}
 #copy-cite svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7}
 .citation pre{margin:0;padding:clamp(16px,2vw,28px);white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(12px,1.1vw,15px)/1.7 ui-monospace,Consolas,monospace}
 .citation code{font:inherit}
+
+html:lang(zh) :is(.subtitle, .abstract-intro p, .wrap h2, #gallery strong){
+  letter-spacing:normal;
+  line-height:1.4;
+}
+html:lang(zh) .abstract-body p{line-height:1.85;word-spacing:normal}

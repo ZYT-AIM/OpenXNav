@@ -133,9 +133,9 @@ const statusBox = $('.replay-status');
 const retry = $('.replay-status button');
 let attempt=0, stallTimer, retried=false, startAt=0;
 const languageButtons=document.querySelectorAll('.video-language button');
-let videoLanguage='en';
+let language='en';
 try {
-  if(localStorage.getItem('openxnav.videoLanguage')==='zh') videoLanguage='zh';
+  if(localStorage.getItem('openxnav.videoLanguage')==='zh') language='zh';
 } catch {} // Storage may be disabled.
 const demoVersion = '?v=20261222';
 const backupBase = 'https://pub-c3299d11020040cf94927e1090c6eee5.r2.dev';
@@ -173,22 +173,63 @@ function enableFallback(video){
   video.addEventListener('error',()=>{if(video.error) recover();});
 }
 function replay(id){
-  if(id===21) return primaryBase+'/delivery/OpenXNav-21-'+videoLanguage.toUpperCase()+'-AV1-Silent.mp4';
-  return primaryBase+'/demos/'+videoLanguage+'/'+id+'.mp4';
+  if(id===21) return primaryBase+'/delivery/OpenXNav-21-'+language.toUpperCase()+'-AV1-Silent.mp4';
+  return primaryBase+'/demos/'+language+'/'+id+'.mp4';
 }
 function poster(id){
-  const path = id===21 ? 'media/delivery/'+videoLanguage.toUpperCase() : 'media/demos/'+videoLanguage+'/'+id;
+  const path = id===21 ? 'media/delivery/'+language.toUpperCase() : 'media/demos/'+language+'/'+id;
   return path+'.jpg?v=first-frame2';
 }
 function taskCover(id){
-  return 'media/task-covers/'+videoLanguage+'/'+id+'.jpg';
+  return 'media/task-covers/'+language+'/'+id+'.jpg';
+}
+function translate(english){
+  return language==='zh' ? chinese[english] ?? english : english;
+}
+// Bind once after building the cards. Keep original text nodes, icons and event handlers.
+function bindTranslations(){
+  const bindings=[];
+  const walker=document.createTreeWalker(document,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    const node=walker.currentNode;
+    const original=node.data;
+    const key=original.trim();
+    if(!Object.hasOwn(chinese,key) || node.parentElement.closest('[lang="en"]:not(html), #copy-cite, .trip-label')) continue;
+    bindings.push(()=>{ node.data=language==='zh' ? chinese[key] : original; });
+  }
+  for(const attr of ['aria-label','aria-roledescription','title','alt']){
+    for(const element of document.querySelectorAll('['+attr+']')){
+      const value=element.getAttribute(attr);
+      if(Object.hasOwn(chinese,value)) bindings.push(()=>element.setAttribute(attr,translate(value)));
+    }
+  }
+  return ()=>bindings.forEach(render=>render());
+}
+function updatePlaceText(){
+  cards.forEach(({panel},i)=>{
+    panel.setAttribute('aria-label',translate(i===position ? 'Play ' : 'Show ')+translate(places[i][1]));
+  });
+  $('#world-title').textContent=translate(places[position][1]);
 }
 function updateLanguage(){
+  document.documentElement.lang=language==='zh' ? 'zh-Hans' : 'en';
+  renderTranslations();
+  updatePlaceText();
+  $('#copy-cite span').textContent=translate('Copy BibTeX');
+  const mapLabel=$('.trip-label');
+  mapLabel.textContent=translate(mapLabel.dataset.error || 'God’s-eye view');
+  document.dispatchEvent(new Event('openxnav-language'));
   for(const button of languageButtons){
-    button.setAttribute('aria-pressed',String(button.dataset.lang===videoLanguage));
+    button.setAttribute('aria-pressed',String(button.dataset.lang===language));
   }
   route.poster=poster(21);
-  frames.forEach((btn,i)=>btn.querySelector('img').src='media/delivery/frames/'+videoLanguage.toUpperCase()+'-'+moments[i][0]+'.jpg'+demoVersion);
+  frames.forEach((btn,i)=>{
+    const [time,label]=moments[i];
+    btn.querySelector('img').src='media/delivery/frames/'+language.toUpperCase()+'-'+time+'.jpg'+demoVersion;
+    btn.setAttribute('aria-label',language==='zh'
+      ? '第'+(i+1)+'站，'+translate(label)+'，'+formatTime(time)
+      : 'Stop '+(i+1)+', '+label+' at '+formatTime(time));
+  });
   cards.forEach(({cover,panel,video},i)=>{
     if(!freezes.has(video)) panel.classList.remove('has-frame');
     cover.src=poster(places[i][0]);
@@ -245,10 +286,10 @@ function switchLanguage(video,id){
 }
 for(const button of languageButtons){
   button.onclick=()=>{
-    if(button.dataset.lang===videoLanguage) return;
-    videoLanguage=button.dataset.lang;
+    if(button.dataset.lang===language) return;
+    language=button.dataset.lang;
     prepareHeroStill();
-    try { localStorage.setItem('openxnav.videoLanguage',videoLanguage); } catch {}
+    try { localStorage.setItem('openxnav.videoLanguage',language); } catch {}
     switchLanguage(cards[position].video,places[position][0]);
     switchLanguage(route,21);
     updateLanguage();
@@ -260,7 +301,7 @@ function afterVideoFrame(video,reveal){
 }
 function showStatus(message,canRetry=false){
   statusBox.hidden=!message;
-  statusBox.querySelector('span').textContent=message;
+  statusBox.querySelector('span').textContent=translate(message);
   retry.hidden=!canRetry;
 }
 function retryReplay(){
@@ -328,7 +369,7 @@ player.onerror=()=>{ if(player.error) recoverReplay(); };
 retry.onclick=()=>{ retried=false; retryReplay(); };
 function watch(id,title=replayTitles.get(id),source=null){
   expandedPreview=source?.hasAttribute('src') ? source : null;
-  $('#title').textContent=title;
+  $('#title').textContent=translate(title);
   modal.showModal();
   syncPreview();
   releaseVideo(route);
@@ -531,7 +572,6 @@ const frames=moments.map(([time,label],index)=>{
   const stop=index+1;
   const button=document.createElement('button');
   button.innerHTML='<img alt=""><b>'+stop+'</b><span>'+label+'</span><time>'+formatTime(time)+'</time>';
-  button.setAttribute('aria-label','Stop '+stop+', '+label+' at '+formatTime(time));
   button.onclick=()=>seekMoment(time);
   strip.append(button);
   return button;
@@ -707,13 +747,13 @@ function showPlace(index){
     panel.style.setProperty('--dir',side);
     panel.setAttribute('aria-hidden',String(Math.abs(side)>1));
     panel.tabIndex=side===0 ? 0 : -1;
-    panel.setAttribute('aria-label',(side===0 ? 'Play ' : 'Show ')+places[i][1]);
     dot.setAttribute('aria-current',String(side===0));
     choice.setAttribute('aria-pressed',String(side===0));
   });
-  $('#world-title').textContent=places[position][1];
+  updatePlaceText();
   syncPreview();
 }
+const renderTranslations=bindTranslations();
 updateLanguage();
 syncDelivery();
 showPlace(0);
@@ -749,7 +789,7 @@ $('#copy-cite').onclick = async () => {
     try { copied = document.execCommand('copy'); } catch {}
     if (copied) selection.removeAllRanges();
   }
-  copyLabel.textContent = copied ? 'Copied' : 'Select and copy';
+  copyLabel.textContent = translate(copied ? 'Copied' : 'Select and copy');
   clearTimeout(copyTimer);
-  copyTimer = setTimeout(() => { copyLabel.textContent = 'Copy BibTeX'; }, 2200);
+  copyTimer = setTimeout(() => { copyLabel.textContent = translate('Copy BibTeX'); }, 2200);
 };
