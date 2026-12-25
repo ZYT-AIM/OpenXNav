@@ -9,21 +9,21 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme/sjtu-unit.svg" height="40" alt="¹ Shanghai Jiao Tong University">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/sjtu-unit-dark.png"><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/sjtu-unit.png"><img height="40" alt="¹ Shanghai Jiao Tong University"></picture>
   &nbsp;&nbsp;
-  <img src="assets/readme/zyt-unit.svg" height="40" alt="² Zhuoyu Technology"><br>
-  <img src="assets/readme/author-roles.svg" alt="* Project Leader · † Corresponding Author">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/zyt-unit-dark.png"><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/zyt-unit.png"><img height="40" alt="² Zhuoyu Technology"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/author-roles-dark.png"><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/author-roles.png"><img height="20" alt="* Project Leader · † Corresponding Author"></picture>
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.39195"><img src="assets/readme/arxiv.svg" alt="arXiv 2612.39195"></a>
-  <picture><source srcset="assets/readme/video.svg"><img alt="Video"></picture>
-  <a href="https://zyt-aim.github.io/OpenXNav/"><img src="assets/readme/project.svg" alt="Project page"></a>
+  <a href="https://arxiv.org/abs/2612.39195"><picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/arxiv.png"><img height="20" alt="arXiv 2612.39195"></picture></a>
+  <picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/video.png"><img height="20" alt="Video"></picture>
+  <a href="https://zyt-aim.github.io/OpenXNav/"><picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/project.png"><img height="20" alt="Project page"></picture></a>
 </p>
 
 <p align="center"><em>Code will be released soon.</em></p>
 
-<p align="center"><img src="assets/readme/trials.gif" width="100%" alt="OpenXNav crossing a street, boarding an escalator and climbing a footbridge"></p>
+<p align="center"><picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/trials.gif"><img width="100%" alt="OpenXNav crossing a street, boarding an escalator and climbing a footbridge"></picture></p>
 
 OpenXNav turns a foundation model into a generalist physical agent for **fully autonomous navigation**. In **16 real-world trials**, the robot travelled **5.270 km** across indoor and outdoor environments.
 
@@ -33,25 +33,25 @@ OpenXNav turns a foundation model into a generalist physical agent for **fully a
 2. **Digital & Physical Tools** — The model queries maps and points to a spot on visible ground. The controller turns that pixel into a 3D goal.
 3. **Asynchronous Runtime** — The robot moves while the model plans its next step. Earlier interactions are compressed in the background.
 
-![OpenXNav architecture showing the foundation model, motion controller and asynchronous runtime](assets/readme/architecture.jpg)
+<picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/architecture.jpg"><img width="100%" alt="OpenXNav architecture showing the foundation model, motion controller and asynchronous runtime"></picture>
 
 ## 🌍 Generalization Across Environments & Tasks
 
 **One architecture. Ten environments. Training-free.** OpenXNav navigates at night using daytime photos, finds a car from a single image and discovers a map it was never asked to look for.
 
-![Field trials across ten environments with instructions given in words, photos and maps](assets/readme/field-trials.jpg)
+<picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/field-trials.jpg"><img width="100%" alt="Field trials across ten environments with instructions given in words, photos and maps"></picture>
 
 ## 🤖 Long-Horizon Autonomous Navigation
 
 **The map ended at street level. Both destinations were upstairs.** A single instruction guided OpenXNav through a 1.723-km indoor–outdoor journey, collecting a meal on the second floor and delivering it to the third floor of the original building.
 
-![Round-trip route and eight stages of the delivery, from map search to the final lift ride](assets/readme/delivery.jpg)
+<picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/delivery.jpg"><img width="100%" alt="Round-trip route and eight stages of the delivery, from map search to the final lift ride"></picture>
 
 ## 🧠 Memory, Action & Timing
 
 **Remember more. Move precisely. Wait less.** Observations and their corresponding robot poses form a spatial memory that guides exploration. Pixel goals ground decisions in physical space, and asynchronous execution keeps the robot moving as it reasons.
 
-![Experiments on visual memory, action representations and asynchronous execution](assets/readme/evaluation.png)
+<picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/evaluation.png"><img width="100%" alt="Experiments on visual memory, action representations and asynchronous execution"></picture>
 
 ## 🙏 Acknowledgements
 
