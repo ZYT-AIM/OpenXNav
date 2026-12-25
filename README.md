@@ -9,21 +9,21 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/sjtu-unit-dark.png"><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/sjtu-unit.png"><img height="40" alt="¹ Shanghai Jiao Tong University"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/sjtu-unit-dark.png"><img src="assets/readme/sjtu-unit.png" height="40" alt="¹ Shanghai Jiao Tong University"></picture>
   &nbsp;&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/zyt-unit-dark.png"><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/zyt-unit.png"><img height="40" alt="² Zhuoyu Technology"></picture><br>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/author-roles-dark.png"><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/author-roles.png"><img height="20" alt="* Project Leader · † Corresponding Author"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/zyt-unit-dark.png"><img src="assets/readme/zyt-unit.png" height="40" alt="² Zhuoyu Technology"></picture><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/author-roles-dark.png"><img src="assets/readme/author-roles.png" height="20" alt="* Project Leader · † Corresponding Author"></picture>
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.39195"><picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/arxiv.png"><img height="20" alt="arXiv 2612.39195"></picture></a>
-  <picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/video.png"><img height="20" alt="Video"></picture>
-  <a href="https://zyt-aim.github.io/OpenXNav/"><picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/project.png"><img height="20" alt="Project page"></picture></a>
+  <a href="https://arxiv.org/abs/2612.39195"><img src="https://img.shields.io/badge/arXiv-2612.39195-b31b1b?logo=arxiv&amp;logoColor=white" height="20" alt="arXiv 2612.39195"></a>
+  <a href="https://zyt-aim.github.io/OpenXNav/#overview"><img src="https://img.shields.io/badge/Video-Watch-FB7299?logo=youtube&amp;logoColor=white" height="20" alt="Video"></a>
+  <a href="https://zyt-aim.github.io/OpenXNav/"><img src="https://img.shields.io/badge/Project_Page-Website-4A90E2?logo=googlechrome&amp;logoColor=white" height="20" alt="Project page"></a>
 </p>
 
 <p align="center"><em>Code will be released soon.</em></p>
 
-<p align="center"><a href="https://zyt-aim.github.io/OpenXNav/"><picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/trials.gif?v=tasks2"><img width="100%" alt="OpenXNav crossing a street, boarding an escalator and climbing a footbridge"></picture></a></p>
+<p align="center"><a href="https://zyt-aim.github.io/OpenXNav/"><img src="assets/readme/trials.gif" width="100%" alt="OpenXNav crossing a street, boarding an escalator and climbing a footbridge"></a></p>
 
 OpenXNav turns a foundation model into a generalist physical agent for **fully autonomous navigation**. In **16 real-world trials**, the robot travelled **5.270 km** across indoor and outdoor environments.
 
@@ -33,25 +33,25 @@ OpenXNav turns a foundation model into a generalist physical agent for **fully a
 2. **Digital & Physical Tools** — The model queries maps and points to a spot on visible ground. The controller turns that pixel into a 3D goal.
 3. **Asynchronous Runtime** — The robot moves while the model plans its next step. Earlier interactions are compressed in the background.
 
-<picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/architecture.jpg"><img width="100%" alt="OpenXNav architecture showing the foundation model, motion controller and asynchronous runtime"></picture>
+<img src="assets/readme/architecture.jpg" width="100%" alt="OpenXNav architecture showing the foundation model, motion controller and asynchronous runtime">
 
 ## 🌍 Generalization Across Environments & Tasks
 
 **One architecture. Ten environments. Training-free.** OpenXNav navigates at night using daytime photos, finds a car from a single image and discovers a map it was never asked to look for.
 
-<picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/field-trials.jpg"><img width="100%" alt="Field trials across ten environments with instructions given in words, photos and maps"></picture>
+<img src="assets/readme/field-trials.jpg" width="100%" alt="Field trials across ten environments with instructions given in words, photos and maps">
 
 ## 🤖 Long-Horizon Autonomous Navigation
 
 **The map ended at street level. Both destinations were upstairs.** A single instruction guided OpenXNav through a 1.723-km indoor–outdoor journey, collecting a meal on the second floor and delivering it to the third floor of the original building.
 
-<picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/delivery.jpg"><img width="100%" alt="Round-trip route and eight stages of the delivery, from map search to the final lift ride"></picture>
+<img src="assets/readme/delivery.jpg" width="100%" alt="Round-trip route and eight stages of the delivery, from map search to the final lift ride">
 
 ## 🧠 Memory, Action & Timing
 
 **Remember more. Move precisely. Wait less.** Observations and their corresponding robot poses form a spatial memory that guides exploration. Pixel goals ground decisions in physical space, and asynchronous execution keeps the robot moving as it reasons.
 
-<picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/evaluation.png"><img width="100%" alt="Experiments on visual memory, action representations and asynchronous execution"></picture>
+<img src="assets/readme/evaluation.png" width="100%" alt="Experiments on visual memory, action representations and asynchronous execution">
 
 ## 🙏 Acknowledgements
 
