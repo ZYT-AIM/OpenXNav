@@ -23,20 +23,7 @@
 
 <p align="center"><em>Code will be released soon.</em></p>
 
-<table>
-  <tr>
-    <th width="33%">Task 1 · Crosswalks</th>
-    <th width="34%">Task 2 · Shopping mall</th>
-    <th width="33%">Task 3 · Footbridge</th>
-  </tr>
-  <tr valign="top">
-    <td>Follow the crosswalks around the intersection once and return to the start.</td>
-    <td>Find Pizza Hut on 1F, a Thai restaurant on 2F, a spa on 3F and the cinema on 4F.</td>
-    <td>Walk onto the pedestrian overpass and continue until you reach the intersection, then stop.</td>
-  </tr>
-</table>
-
-<p align="center"><picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/trials.gif"><img width="100%" alt="OpenXNav crossing a street, boarding an escalator and climbing a footbridge"></picture></p>
+<p align="center"><picture><source srcset="https://raw.githubusercontent.com/ZYT-AIM/OpenXNav/main/assets/readme/trials.gif?v=tasks1"><img width="100%" alt="OpenXNav crossing a street, boarding an escalator and climbing a footbridge"></picture></p>
 
 OpenXNav turns a foundation model into a generalist physical agent for **fully autonomous navigation**. In **16 real-world trials**, the robot travelled **5.270 km** across indoor and outdoor environments.
 
