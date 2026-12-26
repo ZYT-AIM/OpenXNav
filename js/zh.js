@@ -31,7 +31,7 @@ const chinese = {
   "OpenXNav architecture. A foundation model selects tools and pixel goals from panoramic views. The motion controller tracks a 3D goal while the model plans its next move.": "OpenXNav 系统架构。基础模型根据全景图像选择工具并指定目标像素点。运动控制器跟踪 3D 目标点，同时模型规划下一步行动。",
   "Multimodal Context": "多模态上下文",
   "Remember what was seen, and where.": "记住看到了什么，也记住当时在哪里。",
-  "Pairing panoramic observations with robot poses turns visual history into spatial memory, allowing the foundation model to use information whose relevance emerges only later.": "将全景图像与机器人当时的位姿一一对应，就能把视觉历史转化为空间记忆。即使某条线索的价值到后来才显现，基础模型也能回头利用它。",
+  "Pairing panoramic observations with robot poses turns visual history into spatial memory. Preserving this history without loss keeps key information available whenever needed.": "将全景图像与机器人当时的位姿一一对应，就能把视觉历史转化为空间记忆。无损保留历史，让关键信息在需要时随时可用。",
   "Digital & Physical Tools": "数字工具与物理交互",
   "Look up a digital map and move in the physical world.": "查阅数字地图，在现实环境中移动。",
   "The foundation model decides what information to seek and where to move. It queries digital maps and directs physical motion by pointing to visible ground.": "基础模型自主决定要查什么、往哪走。它可以查询数字地图，也可以在画面中可见的地面上指定目标点，引导机器人前进。",
