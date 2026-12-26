@@ -16,7 +16,7 @@ GitHub Pages serves the cover clips and static assets. Cloudflare R2 serves the 
 
 ## Playback
 
-The seven VP9 cover clips are local. The public R2 bucket supplies the silent MP4 files under `demos/{en,zh}/{id}.mp4` and `delivery/OpenXNav-21-{EN,ZH}-AV1-Silent.mp4`. The player uses `media.openxnav.dpdns.org` first. On a load error, a 3-second startup timeout or a 10-second stall during playback, it retries that video on the rate-limited `r2.dev` endpoint. Both hosts are configured in `js/app.js`.
+The seven VP9 cover clips are local. The public R2 bucket supplies the silent MP4 files under `demos/{en,zh}/{id}.mp4` and `delivery/OpenXNav-21-{EN,ZH}-AV1-Silent.mp4`. The player uses the rate-limited `r2.dev` endpoint first. On a load error, a 3-second startup timeout or a 10-second stall during playback, it retries that video on `media.openxnav.dpdns.org`. Both hosts are configured in `js/app.js`.
 
 The long-horizon video uses 1080p30 AV1. The other demos use H.264 at 720p30, except Garage → Plaza at 1080p60. The short demos already include the playback speedup.
 

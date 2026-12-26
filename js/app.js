@@ -138,8 +138,8 @@ try {
   if(localStorage.getItem('openxnav.videoLanguage')==='zh') language='zh';
 } catch {} // Storage may be disabled.
 const demoVersion = '?v=20261222';
-const backupBase = 'https://pub-c3299d11020040cf94927e1090c6eee5.r2.dev';
-const primaryBase='https://media.openxnav.dpdns.org';
+const primaryBase = 'https://pub-c3299d11020040cf94927e1090c6eee5.r2.dev';
+const backupBase = 'https://media.openxnav.dpdns.org';
 
 const startupDelay=3000, stallDelay=10000;
 const allowPreload=()=>!document.hidden && !modal.open && !navigator.connection?.saveData;
