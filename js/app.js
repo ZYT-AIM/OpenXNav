@@ -15,7 +15,7 @@ const tasks = [
   [6,'Daylight clues. What happens after dark?','Enter at Photo 1, turn right at Photo 2 and follow the alley in Photo 3 to the building in Photo 4.'],
   [9,'Five floors. Five targets. How fast can it find them all?','Find the 5F water dispenser, 4F lounge, 3F trash bin and 2F elevator. Stop at the 1F digital display.'],
   [19,'Can it remember where it’s explored?','Go to the pool hall.'],
-  [8,'A vast campus. How does it find its way?','Enter the campus and visit Buildings 25, 26 and 18 in order.'],
+  [8,'A vast campus. Will it seek out maps and signs along the way?','Enter the campus and visit Buildings 25, 26 and 18 in order.'],
   [3,'Can a robot follow the signs?','Find the parking spot by the elevator lobby of Building 8.'],
   [16,'One lap. How does it know when to stop?','Follow the crosswalks around the intersection once and return to the start.'],
   [22,'Can a robot board a bus?','Find the bus and get on board.']
