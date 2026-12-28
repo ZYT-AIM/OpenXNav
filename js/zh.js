@@ -55,7 +55,7 @@ const chinese = {
   "Positioning": "卫星定位",
   "GPS (~5 m error)": "GPS（误差约 5 米）",
   "One Agent. One Instruction. Across the City.": "一个智能体，一条指令，穿行城市",
-  "The first 1.7 km indoor–outdoor–indoor autonomous delivery. No prebuilt SLAM maps. No detailed instructions. No predefined routes.": "首次实现 1.7 公里室内—室外—室内自主配送。无需预建 SLAM 地图。无需详细指令。无需预定义路线。",
+  "To our knowledge, OpenXNav is the first RUA to demonstrate kilometre-scale indoor–outdoor–indoor navigation in the real world. No pre-built SLAM maps. No step-by-step instructions. No predefined routes.": "据我们所知，OpenXNav 是首个在真实世界中展示公里级室内—室外—室内导航能力的 RUA。无需预建 SLAM 地图。无需逐步指令。无需预定义路线。",
   "Delivery route explorer": "送餐路线回放",
   "Round trip from Building 17 to Dining Hall No. 4 and back": "从 17 号楼到第四食堂，再返回 17 号楼",
   "Interactive satellite map of the delivery in Minhang, Shanghai": "上海闵行送餐路线交互式卫星地图",
