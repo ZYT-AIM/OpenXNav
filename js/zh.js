@@ -100,7 +100,7 @@ const chinese = {
   "Find the 5F water dispenser, 4F lounge, 3F trash bin and 2F elevator. Stop at the 1F digital display.": "依次找到五楼的饮水机、四楼的休息区、三楼的垃圾桶和二楼的电梯，最后停在一楼的电子显示屏前。",
   "Can it remember where it’s explored?": "它能记住自己去过哪些地方吗？",
   "Go to the pool hall.": "去台球厅。",
-  "A vast campus. Will it seek out maps and signs along the way?": "校园这么大，它会主动利用沿途的导览图和指示牌吗？",
+  "No GPS or digital maps. Will it seek out site maps and signs?": "没有 GPS 和数字地图，它会主动寻找导览图和指示牌吗？",
   "Enter the campus and visit Buildings 25, 26 and 18 in order.": "进入校园，依次前往 25、26 和 18 号楼。",
   "Can a robot follow the signs?": "机器人能看懂标识牌吗？",
   "Find the parking spot by the elevator lobby of Building 8.": "找到 8 号楼电梯厅旁的停车位。",
