@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.39195"><img src="https://img.shields.io/badge/arXiv-2612.39195-b31b1b?logo=arxiv&amp;logoColor=white" height="20" alt="arXiv 2612.39195"></a>
-  <a href="https://zyt-aim.github.io/OpenXNav/#overview"><img src="https://img.shields.io/badge/Video-Watch-FB7299?logo=youtube&amp;logoColor=white" height="20" alt="Video"></a>
+  <a href="https://www.bilibili.com/video/BV1uT2WzUEhK/"><img src="https://img.shields.io/badge/Video-Watch-FB7299?logo=youtube&amp;logoColor=white" height="20" alt="Video"></a>
   <a href="https://zyt-aim.github.io/OpenXNav/"><img src="https://img.shields.io/badge/Project_Page-Website-4A90E2?logo=googlechrome&amp;logoColor=white" height="20" alt="Project page"></a>
 </p>
 
