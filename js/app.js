@@ -432,7 +432,7 @@ tasks.forEach(([name,title,task])=>{
 });
 // Stage one likely selection in the same player that will open the replay.
 let warmTimer;
-document.querySelectorAll('.abstract-scenes button,#gallery button,.scene-watch,.watch').forEach(button=>{
+document.querySelectorAll('.abstract-scenes button,#gallery button,.scene-watch').forEach(button=>{
   const warm=()=>{
     clearTimeout(warmTimer);
     if(!allowPreload()) return;
@@ -448,7 +448,6 @@ document.querySelectorAll('.abstract-scenes button,#gallery button,.scene-watch,
   button.addEventListener('focus',warm);
   for(const event of ['pointerleave','blur']) button.addEventListener(event,()=>clearTimeout(warmTimer));
 });
-document.querySelectorAll('.watch').forEach(b => b.onclick = () => watch(21,$('#overview h2').textContent));
 $('dialog button').onclick = () => modal.close();
 modal.onclose = () => {
   // The close event is queued and may arrive after another card has opened.
